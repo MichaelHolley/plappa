@@ -22,7 +22,7 @@ docker compose up -d
 **2. Install dependencies**
 
 ```bash
-bun install
+pnpm install
 ```
 
 **3. Configure environment**
@@ -44,11 +44,11 @@ BETTER_AUTH_URL=http://localhost:5173
 **4. Run migrations**
 
 ```bash
-bun db:migrate
+pnpm db:migrate
 ```
 
 **5. Start dev server**
 
 ```bash
-bun dev
+pnpm dev
 ```
