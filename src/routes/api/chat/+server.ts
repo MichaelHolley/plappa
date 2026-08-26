@@ -7,8 +7,10 @@ import { error } from '@sveltejs/kit';
 import {
 	convertToModelMessages,
 	createIdGenerator,
-	stepCountIs,
+	createUIMessageStreamResponse,
+	isStepCount,
 	streamText,
+	toUIMessageStream,
 	type UIMessage
 } from 'ai';
 import { buildSystemPrompt } from './system-prompt';
@@ -30,19 +32,22 @@ export async function POST({ request }) {
 
 	const result = streamText({
 		model: openrouter.chat(OPENROUTER_MODEL_NAME),
-		system: buildSystemPrompt({ targetLanguage: existing.targetLanguage }),
+		instructions: buildSystemPrompt({ targetLanguage: existing.targetLanguage }),
 		messages: await convertToModelMessages(messages),
 		tools,
-		stopWhen: stepCountIs(5)
+		stopWhen: isStepCount(5)
 	});
 
 	result.consumeStream();
 
-	return result.toUIMessageStreamResponse({
-		originalMessages: messages,
-		generateMessageId: createIdGenerator({ prefix: 'msg', size: 16 }),
-		async onFinish({ messages }) {
-			await updateChatMessages(chatId, user.id, messages);
-		}
+	return createUIMessageStreamResponse({
+		stream: toUIMessageStream({
+			stream: result.stream,
+			originalMessages: messages,
+			generateMessageId: createIdGenerator({ prefix: 'msg', size: 16 }),
+			async onEnd({ messages }) {
+				await updateChatMessages(chatId, user.id, messages);
+			}
+		})
 	});
 }
