@@ -32,6 +32,7 @@
 				language={data.chat.targetLanguage}
 				showTyping={session.showTypingIndicator}
 				onwelcomesend={(text) => session.send(text)}
+				onspellinganswer={(toolCallId, chosen) => session.answerSpelling(toolCallId, chosen)}
 			/>
 
 			<div>

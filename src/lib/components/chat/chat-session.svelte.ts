@@ -45,14 +45,14 @@ export class ChatSession {
 			this.chat.status === 'submitted' || this.chat.status === 'streaming'
 		);
 
-		// Show the typing indicator after sending and until the first assistant token arrives.
+		// Show the typing indicator until assistant text is actually streaming. Only the
+		// trailing part counts: text followed by a tool call means the model is working again.
 		this.showTypingIndicator = $derived.by(() => {
 			if (!this.isResponding) return false;
 			const last = this.chat.messages[this.chat.messages.length - 1];
 			if (last?.role !== 'assistant') return true;
-			return !(last.parts ?? []).some(
-				(part) => part.type === 'text' && part.text.trim().length > 0
-			);
+			const trailing = (last.parts ?? []).at(-1);
+			return !(trailing?.type === 'text' && trailing.text.trim().length > 0);
 		});
 
 		// Seed already-processed tool calls from the persisted history.
@@ -69,6 +69,17 @@ export class ChatSession {
 	send(text: string) {
 		if (this.isResponding) return;
 		this.chat.sendMessage({ text });
+	}
+
+	/**
+	 * Resolve a pending `askSpelling` tool call with the user's pick and let the
+	 * tutor react. Resubmits explicitly rather than via `sendAutomaticallyWhen`,
+	 * which would also fire for the server-executed tools and loop forever.
+	 */
+	async answerSpelling(toolCallId: string, chosen: string) {
+		if (this.isResponding) return;
+		await this.chat.addToolOutput({ tool: 'askSpelling', toolCallId, output: { chosen } });
+		await this.chat.sendMessage();
 	}
 
 	stop() {

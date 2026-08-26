@@ -31,3 +31,26 @@ export const CorrectionSchema = z.object({
 });
 
 export type Correction = z.infer<typeof CorrectionSchema>;
+
+export const SpellingChallengeSchema = z.object({
+	prompt: z
+		.string()
+		.describe(
+			"The phrase or word the user should render in the target language, written in the user's native language"
+		),
+	options: z
+		.array(z.string())
+		.min(2)
+		.max(4)
+		.describe(
+			'Candidate answers in the target language, exactly one of which is correct. Never reveal which one it is.'
+		)
+});
+
+export type SpellingChallenge = z.infer<typeof SpellingChallengeSchema>;
+
+export const SpellingAnswerSchema = z.object({
+	chosen: z.string().describe('The option the user picked')
+});
+
+export type SpellingAnswer = z.infer<typeof SpellingAnswerSchema>;

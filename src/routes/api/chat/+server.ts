@@ -26,7 +26,11 @@ export async function POST({ request }) {
 
 	if (!existing) error(404, 'Chat not found');
 
-	const messages: UIMessage[] = [...existing.messages, message];
+	// Answering a client-side tool call resubmits the persisted assistant message
+	// with its output attached, so replace it instead of appending a duplicate.
+	const history = existing.messages;
+	const messages: UIMessage[] =
+		history.at(-1)?.id === message.id ? [...history.slice(0, -1), message] : [...history, message];
 
 	const tools = createChatTools(chatId, user.id);
 

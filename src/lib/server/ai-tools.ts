@@ -1,5 +1,11 @@
 import { getChatVocabulary, updateChatTitle, updateChatVocabulary } from '$lib/server/chat.service';
-import { CorrectionSchema, VocabEntrySchema, type VocabEntry } from '$lib/types';
+import {
+	CorrectionSchema,
+	SpellingAnswerSchema,
+	SpellingChallengeSchema,
+	VocabEntrySchema,
+	type VocabEntry
+} from '$lib/types';
 import { tool } from 'ai';
 import { z } from 'zod';
 
@@ -51,5 +57,13 @@ export function createChatTools(chatId: string, userId: string) {
 		execute: async (input) => input
 	});
 
-	return { addVocabulary, updateChatTitle: updateTitle, addCorrection };
+	// No `execute`: the tool call stays pending until the user picks an option in the UI.
+	const askSpelling = tool({
+		description:
+			'Quiz the user on how to say or spell a phrase by offering a handful of candidate answers, exactly one of which is correct. Use it when the user asks to be tested or says they do not know how to say something.',
+		inputSchema: SpellingChallengeSchema,
+		outputSchema: SpellingAnswerSchema
+	});
+
+	return { addVocabulary, updateChatTitle: updateTitle, addCorrection, askSpelling };
 }
