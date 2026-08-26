@@ -83,7 +83,6 @@ export class ChatSession {
 		for (const message of this.chat.messages) {
 			if (message.role !== 'assistant') continue;
 			for (const part of message.parts ?? []) {
-				// AI SDK v6: tool parts have type `tool-${name}`, flat toolCallId/state/output
 				if (!isToolUIPart(part)) continue;
 				const toolCallId = part.toolCallId;
 				const state = (part as { state: string }).state;

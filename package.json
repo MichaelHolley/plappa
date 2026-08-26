@@ -17,7 +17,7 @@
 		"db:generate": "drizzle-kit generate"
 	},
 	"devDependencies": {
-		"@ai-sdk/svelte": "^4.0.168",
+		"@ai-sdk/svelte": "^5.0.79",
 		"@eslint/compat": "^2.0.4",
 		"@eslint/js": "^10.0.1",
 		"@fontsource-variable/inter": "^5.2.8",
@@ -29,7 +29,7 @@
 		"@tailwindcss/vite": "^4.2.2",
 		"@types/node": "^24",
 		"@types/pg": "^8.20.0",
-		"ai": "^6.0.168",
+		"ai": "^7.0.79",
 		"bits-ui": "^2.16.3",
 		"clsx": "^2.1.1",
 		"drizzle-kit": "^0.31.10",
@@ -56,7 +56,7 @@
 		"zod": "^4.3.6"
 	},
 	"dependencies": {
-		"@openrouter/ai-sdk-provider": "^2.8.0",
+		"@openrouter/ai-sdk-provider": "^3.0.0",
 		"@shikijs/themes": "^4.0.2",
 		"better-auth": "^1.6.5",
 		"drizzle-orm": "^0.45.2",
