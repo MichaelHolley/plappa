@@ -34,7 +34,7 @@ cp .env.example .env
 Fill in:
 
 ```env
-DB_URL=postgres://plappa:plappa@localhost:5432/plappa
+DATABASE_URL=postgres://plappa:plappa@localhost:5432/plappa
 OPENROUTER_API_KEY=your_key
 OPENROUTER_MODEL_NAME=deepseek/deepseek-v3.2
 BETTER_AUTH_SECRET=your_secret
